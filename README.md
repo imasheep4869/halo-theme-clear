@@ -29,14 +29,14 @@
 | 项目 | 值 |
 | --- | --- |
 | 显示名称 | 清简 Clear |
-| 主题标识 | `theme-clear` |
+| 主题标识 | `theme-qingjian` |
 | 当前版本 | `1.0.2` |
 | 适配 Halo | `>= 2.26.0` |
 | 技术栈 | Thymeleaf 模板 + 原生 CSS / JS |
 | 仓库 | [github.com/imasheep4869/halo-theme-clear](https://github.com/imasheep4869/halo-theme-clear) |
 | 许可 | MIT |
 
-> 主题标识 `theme-clear` 是 Halo 识别主题身份的内部 ID，对应目录名、配置映射名与脚本前缀，发布后不建议更改；对外展示统一使用显示名「清简 Clear」。
+> 主题标识 `theme-qingjian` 是 Halo 识别主题身份的内部 ID，对应目录名、配置映射名与脚本前缀，发布后不建议更改；对外展示统一使用显示名「清简 Clear」。
 
 ## 特性
 
@@ -152,7 +152,7 @@ theme-clear/
 
 ### 方式二：源码部署
 
-将 `theme-clear` 目录整个放入 Halo 工作目录的 `themes/` 下，重启或在后台重载主题配置。
+将 `theme-qingjian` 目录整个放入 Halo 工作目录的 `themes/` 下，重启或在后台重载主题配置。
 
 > 要求：Halo **2.26.0 及以上**版本（见 `theme.yaml` 的 `spec.requires`）。`templates/layout.html` 使用 2.26.0 起的页面布局契约，低于该版本无法安装本主题。
 
