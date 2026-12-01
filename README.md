@@ -8,6 +8,7 @@
 | 当前版本 | `1.0.2` |
 | 要求 | Halo `>= 2.26.0` |
 | 技术栈 | Thymeleaf 模板 + 原生 CSS / JS |
+| 仓库 | [github.com/imasheep4869/halo-theme-folio](https://github.com/imasheep4869/halo-theme-folio) |
 | 许可 | MIT |
 
 ## 📥 笔记导入入口在这里

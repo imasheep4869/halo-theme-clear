@@ -9,6 +9,9 @@ spec:
     website: https://www.halo.run
   description: 一个简洁现代的文档 / 知识库主题，支持分类树侧边栏、文章目录、明暗主题与全文搜索。
   logo: /themes/theme-folio/assets/img/logo.png
+  homepage: https://github.com/imasheep4869/halo-theme-folio
+  repo: https://github.com/imasheep4869/halo-theme-folio.git
+  issues: https://github.com/imasheep4869/halo-theme-folio/issues
   settingName: theme-folio-setting
   configMapName: theme-folio-configmap
   customTemplates:
