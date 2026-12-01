@@ -5,9 +5,9 @@ metadata:
 spec:
   displayName: 清简 Clear
   author:
-    name: Folio Team
-    website: https://www.halo.run
-  description: 一个简洁现代的文档 / 知识库主题，支持分类树侧边栏、文章目录、明暗主题与全文搜索。
+    name: 清简 Clear
+    website: https://github.com/imasheep4869/halo-theme-folio
+  description: 清简 Clear（theme-folio）—— 一个简洁现代的 Halo 2.26+ 文档 / 知识库主题，支持分类树侧边栏、文章目录、明暗主题与全文搜索。
   logo: /themes/theme-folio/assets/img/logo.png
   homepage: https://github.com/imasheep4869/halo-theme-folio
   repo: https://github.com/imasheep4869/halo-theme-folio.git

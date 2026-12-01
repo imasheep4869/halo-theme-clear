@@ -2,7 +2,7 @@
 <!--
   页面布局契约（Halo 2.26.0+）
   插件提供的前台页面通过 ~{layout :: html(head = ~{::head}, content = ~{::content})} 调用本布局，
-  即可复用 Folio 的页头、侧边栏、页脚、样式与响应式结构，而不是 Halo 的内置 fallback 布局。
+  即可复用清简 Clear 的页头、侧边栏、页脚、样式与响应式结构，而不是 Halo 的内置 fallback 布局。
 
   契约要求：必须声明 th:fragment="html (head, content)"；
   head 由调用方提供（应包含最终 title 标签），content 为页面正文。
