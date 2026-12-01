@@ -22,7 +22,7 @@
 
 **首屏 Hero**：可自定义标题、副标题与背景图 / 视频，支持叠加纹理质感层。
 
-![首屏 Hero 预览](docs/preview-hero.png)
+![首屏 Hero 预览](docs/preview-hero.jpg)
 
 ## 元信息
 
