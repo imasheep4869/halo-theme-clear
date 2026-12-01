@@ -216,6 +216,7 @@ theme-clear/
 - **全站搜索**通过 `postFinder.listAll()` 在服务端把文章标题、链接、摘要内联到页面，由前端本地检索，无需后端接口。文章数量很大（数千篇）时会增加页面体积，届时建议使用专门的搜索插件并替换 `modules/header.html` 中的索引脚本。
 - **文章目录**由浏览器端脚本从渲染后的 `h2`~`h4` 生成，因此需要正文标题带有正常的语义标签（Markdown 标准标题即可）。
 - 所有页面均在 `</body>` 前包含 `<halo:footer />`，以支持 Halo 及插件的页脚代码注入；`<head>` 的代码注入由 Halo 自动处理。
+- **第三方片段**：`assets/js/tagcloud.js` 基于 cong-min/TagCloud（MIT License）；`assets/js/ps-mesh.js` 基于 paper-design/shaders（Apache-2.0）。两者均已内联到主题本地、不引外部 CDN，原始署名与许可证声明保留在文件头。
 
 ## 版本
 
