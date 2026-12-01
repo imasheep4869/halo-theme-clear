@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${site.url + '/archives'}">
+<head th:replace="~{modules/head :: head(title=|归档 - ${site.title}|)}">
+  <title>归档 - 站点</title>
+</head>
+<body class="archive-page">
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="layout">
+    <div th:replace="~{modules/sidebar :: sidebar(currentName=${null}, order=${theme.config?.widgets?.left_widgets})}"></div>
+
+    <main class="main-content">
+      <div class="content-wrap">
+        <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+          <a th:href="@{/}">首页</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">归档</span>
+        </nav>
+
+        <header class="archive-header">
+          <h1 class="archive-title">文章归档</h1>
+          <div class="archive-count" th:text="${archives.total} + ' 篇文档'">0 篇文档</div>
+        </header>
+
+        <section class="archive-calendar" id="archive-calendar" th:if="${!#lists.isEmpty(archives.items)}">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="cal-prev" aria-label="上一月">‹</button>
+            <div class="cal-title" id="cal-title"></div>
+            <button type="button" class="cal-nav" id="cal-next" aria-label="下一月">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-day-panel" id="cal-panel" hidden>
+            <div class="cal-panel-title" id="cal-panel-title"></div>
+            <ul class="cal-panel-posts" id="cal-panel-posts"></ul>
+          </div>
+        </section>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(archives.items)}">暂无归档。</div>
+
+      </div>
+    </main>
+    <aside th:replace="~{modules/right-widgets :: right-widgets(order=${theme.config?.widgets?.right_widgets})}"></aside>
+  </div>
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <!-- 日历索引：全量文章，前端按发布日期聚合到月历 -->
+  <script th:inline="javascript">
+    window.__folioCalendar = /*[[${postFinder.listAll()}]]*/ [];
+  </script>
+  <!-- 分类 -> 文章映射（隐藏节点，避免 JS 内联解析） -->
+  <th:block th:each="cat : ${categoryFinder.listAll()}"
+            th:with="catPosts=${postFinder.list({categoryName: cat.metadata.name, page: 1, size: 100})}">
+    <div class="cat-post-map" hidden
+         th:attr="data-cat=${cat.metadata.name},
+                  data-display=${cat.spec.displayName},
+                  data-parent=${cat.spec.parent},
+                  data-permalink=${cat.status.permalink},
+                  data-posts=${#strings.listJoin(catPosts.items.![metadata.name], ',')}"></div>
+  </th:block>
+
+  <halo:footer />
+</body>
+</html>

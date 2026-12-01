@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${site.url + '/tags'}">
+<head th:replace="~{modules/head :: head(title=|标签 - ${site.title}|)}">
+  <title>标签 - 站点</title>
+</head>
+<body>
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="layout">
+    <div th:replace="~{modules/sidebar :: sidebar(currentName=${null}, order=${theme.config?.widgets?.left_widgets})}"></div>
+
+    <main class="main-content">
+      <div class="content-wrap">
+        <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+          <a th:href="@{/}">首页</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">标签</span>
+        </nav>
+
+        <header class="archive-header">
+          <h1 class="archive-title">标签</h1>
+          <div class="archive-count" th:text="${tags.size()} + ' 个标签'">0 个标签</div>
+        </header>
+
+        <div class="tag-cloud">
+          <a th:each="tag : ${tags}" th:href="@{${tag.status.permalink}}" class="tag-chip tag-chip-lg">
+            <span th:text="${tag.spec.displayName}">标签</span>
+            <sup th:text="${tag.postCount}">0</sup>
+          </a>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(tags)}">暂无标签。</div>
+
+      </div>
+    </main>
+    <aside th:replace="~{modules/right-widgets :: right-widgets(order=${theme.config?.widgets?.right_widgets})}"></aside>
+  </div>
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <halo:footer />
+</body>
+</html>

@@ -1,0 +1,15 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地 Halo 运行环境：运行包与测试数据库
+dev/.cache/
+dev/workdir/
+
+# 笔记同步：本地依赖与私有凭据（含明文令牌，切勿提交）
+sync/node_modules/
+sync/.halo-config.json
+sync/.halo-token
+**/.halo-config.json
+**/.halo-token

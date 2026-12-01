@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${site.url + author.status.permalink}">
+<head th:replace="~{modules/head :: head(title=|${author.spec.displayName} - ${site.title}|)}">
+  <title>作者 - 站点</title>
+</head>
+<body>
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="layout">
+    <div th:replace="~{modules/sidebar :: sidebar(currentName=${null}, order=${theme.config?.widgets?.left_widgets})}"></div>
+
+    <main class="main-content">
+      <div class="content-wrap">
+        <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+          <a th:href="@{/}">首页</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" th:text="${author.spec.displayName}">作者</span>
+        </nav>
+
+        <header class="author-header">
+          <img th:if="${not #strings.isEmpty(author.spec.avatar)}" th:src="${author.spec.avatar}"
+               th:alt="${author.spec.displayName}" class="author-avatar" />
+          <div>
+            <h1 class="archive-title" th:text="${author.spec.displayName}">作者</h1>
+            <p class="archive-desc" th:if="${not #strings.isEmpty(author.spec.bio)}" th:text="${author.spec.bio}">简介</p>
+          </div>
+        </header>
+
+        <div class="post-list">
+          <th:block th:each="post : ${posts.items}">
+            <div th:replace="~{modules/post-card :: post-card(post=${post})}"></div>
+          </th:block>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(posts.items)}">该作者暂无文档。</div>
+        <div th:replace="~{modules/pagination :: pagination(page=${posts})}"></div>
+
+      </div>
+    </main>
+    <aside th:replace="~{modules/right-widgets :: right-widgets(order=${theme.config?.widgets?.right_widgets})}"></aside>
+  </div>
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <halo:footer />
+</body>
+</html>

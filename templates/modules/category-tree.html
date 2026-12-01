@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- 递归渲染分类树，仅展示分类入口（不在分类下展开文章列表）。
+       currentName 保留为兼容参数，当前用于高亮当前分类。 -->
+  <ul th:fragment="tree(categories, currentName)" class="doc-tree">
+    <li th:each="cat : ${categories}" class="doc-tree-node">
+      <div class="doc-tree-group"
+           th:classappend="${currentName != null and currentName == cat.metadata.name} ? 'active' : ''">
+        <a th:href="@{${cat.status.permalink}}" class="doc-tree-group-title" th:text="${cat.spec.displayName}">分类</a>
+        <span class="doc-tree-count" th:if="${cat.postCount != null}" th:text="${cat.postCount}">0</span>
+      </div>
+
+      <th:block th:if="${not #lists.isEmpty(cat.children)}">
+        <th:block th:replace="~{modules/category-tree :: tree(categories=${cat.children}, currentName=${currentName})}"></th:block>
+      </th:block>
+    </li>
+  </ul>
+</body>
+</html>

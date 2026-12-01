@@ -1,0 +1,497 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: theme-folio-setting
+spec:
+  forms:
+    - group: general
+      label: 基础设置
+      formSchema:
+        - $formkit: switch
+          name: enable_search
+          label: 启用全站搜索
+          help: 在导航栏显示搜索入口
+          value: true
+        - $formkit: text
+          name: search_placeholder
+          label: 搜索框占位文字
+          help: 搜索输入框内的提示文字
+          value: 搜索文档...
+        - $formkit: switch
+          name: enable_login_entry
+          label: 显示登录 / 后台入口
+          help: 在导航栏显示用户图标；未登录点击在本页弹出登录小框，已登录直达控制台
+          value: true
+        - $formkit: text
+          name: announcement_title
+          label: 公告文字
+          help: 公告正文，显示在固定「公告」图标与标签之后；留空则不显示公告
+          value: ""
+        - $formkit: text
+          name: announcement_url
+          label: 公告链接（选填）
+          help: 填后公告文字可跳转文章、独立页面或外链；留空仅显示纯文字
+          value: ""
+        - $formkit: number
+          name: home_posts_per_page
+          label: 首页展示文章数
+          help: 最新文章与各分类在首页下方展示的篇数，范围 3–20；超出后提供「查看全部」入口
+          value: 5
+          min: 3
+          max: 20
+          step: 1
+        - $formkit: text
+          name: docs_label
+          label: 文档侧边栏标题
+          help: 显示在左侧文档树顶部的标题
+          value: 文档目录
+        - $formkit: categorySelect
+          name: docs_category
+          label: 默认文档分类
+          help: 选中后，侧边栏优先展示该分类的文档树
+          allowCreate: false
+          value: ""
+        - $formkit: text
+          name: tagline
+          label: 侧边栏一言
+          help: 侧栏「一言签名」部件的默认文案；留空则不显示该卡片
+          value: "保持热爱，奔赴山海。"
+
+    - group: profile
+      label: 头像与名片
+      formSchema:
+        - $formkit: attachment
+          name: avatar
+          label: 博主头像
+          accepts:
+            - image/png
+            - image/jpeg
+            - image/webp
+          value: ""
+        - $formkit: text
+          name: avatar_url
+          label: 头像外链
+          help: 不使用附件时填写头像 URL，留空则使用系统账号头像
+          value: ""
+        - $formkit: select
+          name: avatar_shape
+          label: 头像形状
+          value: circle
+          options:
+            - label: 圆形
+              value: circle
+            - label: 圆角方形
+              value: rounded
+            - label: 方形
+              value: square
+        - $formkit: text
+          name: profile_name
+          label: 昵称
+          help: 留空则使用站点标题
+          value: ""
+        - $formkit: textarea
+          name: profile_bio
+          label: 个人简介
+          value: ""
+        - $formkit: attachment
+          name: profile_cover_image
+          label: 名片背景（图 / 视频）
+          help: 上传图片为静态背景，上传视频则静音循环播放；留空则使用默认光斑渐变
+          accepts:
+            - image/*
+            - video/*
+          value: ""
+        - $formkit: text
+          name: profile_cover_image_url
+          label: 名片背景外链
+          help: 不使用附件时填写图片或视频 URL（mp4/webm），留空则使用上方附件
+          value: ""
+        - $formkit: text
+          name: social_github
+          label: GitHub 链接
+          help: 留空则不在名片显示
+          value: ""
+        - $formkit: text
+          name: social_email
+          label: 邮箱地址
+          help: 留空则不在名片显示
+          value: ""
+        - $formkit: text
+          name: social_wechat_mp
+          label: 微信公众号
+          help: 可填公众号名称或链接，留空不显示
+          value: ""
+        - $formkit: text
+          name: social_qq_group
+          label: QQ 群
+          help: 可填群号或加群链接，留空不显示
+          value: ""
+        - $formkit: text
+          name: social_wechat_group
+          label: 微信群
+          help: 可填群名或二维码链接，留空不显示
+          value: ""
+
+    - group: appearance
+      label: 外观
+      formSchema:
+        - $formkit: select
+          name: bg_type
+          label: 背景纹理
+          help: 全站底纹；选「自定义背景图」时在下方上传或填写外链
+          value: linen-mist
+          options:
+            - label: 青雾麻布
+              value: linen-mist
+            - label: 暖燕麦麻布
+              value: linen-warm
+            - label: 纯色（无纹理）
+              value: plain
+            - label: 自定义背景图
+              value: image
+            - label: 流动渐变（Mesh 动画）
+              value: shader-mesh
+            - label: 静态柔和渐变
+              value: shader-static-mesh
+            - label: 有机噪点肌理
+              value: shader-noise
+            - label: 细点阵网格
+              value: shader-dots
+            - label: 柔和波浪线
+              value: shader-waves
+        - $formkit: attachment
+          name: bg_image
+          label: 自定义背景图附件
+          help: 仅背景纹理选「自定义背景图」时生效
+          accepts:
+            - image/png
+            - image/jpeg
+            - image/webp
+          value: ""
+        - $formkit: text
+          name: bg_image_url
+          label: 自定义背景图外链
+          help: 不使用附件时填写图片 URL，留空则使用上方附件
+          value: ""
+        - $formkit: attachment
+          name: hero_image
+          label: 顶部背景（图 / 视频）
+          help: 首屏横幅背景；上传图片为静态壁纸，上传视频则静音循环播放；留空则使用渐变兜底
+          accepts:
+            - image/*
+            - video/*
+          value: ""
+        - $formkit: text
+          name: hero_image_url
+          label: 顶部背景外链
+          help: 不使用附件时填写图片或视频 URL（mp4/webm），留空则使用上方附件
+          value: ""
+        - $formkit: select
+          name: hero_texture
+          label: 首屏背景叠加纹理
+          help: 叠加在顶部壁纸之上的细质感层；选「无」则不添加
+          value: none
+          options:
+            - label: 无
+              value: none
+            - label: 斜纹（右上 → 左下）
+              value: diagonal
+            - label: 磨砂噪点
+              value: noise
+            - label: 胶片颗粒
+              value: film
+            - label: 细点阵
+              value: dots
+            - label: 大波点
+              value: polka
+            - label: 细网格
+              value: grid
+            - label: 经纬布纹
+              value: weave
+            - label: 横向细条纹
+              value: stripes
+            - label: 柔和光晕
+              value: glow
+            - label: 渐变光束
+              value: beam
+            - label: 几何色块
+              value: geo
+        - $formkit: switch
+          name: hero_hide_on_mobile
+          label: 手机端隐藏首屏背景区
+          help: 仅手机竖屏生效；开启后不显示顶部标题与背景图，直接进入文章列表
+          value: false
+        - $formkit: radio
+          name: color_scheme
+          label: 明暗模式
+          value: light
+          options:
+            - label: 浅色
+              value: light
+            - label: 深色
+              value: dark
+            - label: 跟随系统
+              value: auto
+        - $formkit: color
+          name: accent_color
+          label: 主题强调色
+          help: "全站主色（按钮、链接、选中态、强调图标）。默认薄荷绿 #13a86a；其它推荐色：樱粉 #c4486f、天蓝 #3f6fb5、薰衣草 #7757b8、蜜桃 #c2703f、香草 #94701a"
+          format: hex
+          value: "#13a86a"
+        - $formkit: select
+          name: font_size
+          label: 正文字号
+          value: "16"
+          options:
+            - label: 小（15px）
+              value: "15"
+            - label: 标准（16px）
+              value: "16"
+            - label: 大（17px）
+              value: "17"
+        - $formkit: switch
+          name: show_cover
+          label: 显示文章封面图
+          help: 文章页头图与列表卡片缩略图；未设置封面的文章不受影响
+          value: true
+        - $formkit: select
+          name: card_layout
+          label: 列表卡片布局
+          help: 自适应按屏幕宽度切换；上下为封面在上、文字在下；横排为封面在左、文字在右
+          value: auto
+          options:
+            - label: 自适应
+              value: auto
+            - label: 上下布局
+              value: vertical
+            - label: 横排布局
+              value: horizontal
+
+    - group: widgets
+      label: 侧栏部件
+      formSchema:
+        - $formkit: array
+          name: left_widgets
+          label: 列表页 · 左栏部件
+          help: 首页 / 列表 / 分类 / 标签等非阅读页的左栏；拖拽排序，点「添加」选择部件，不需要可移除
+          value:
+            - value: clock
+            - value: profile
+            - value: docs-nav
+          itemLabels:
+            - type: "text"
+              label: "$value.value"
+          children:
+            - $formkit: select
+              name: value
+              id: value
+              key: value
+              label: 部件
+              options:
+                - label: 日期时间
+                  value: clock
+                - label: 博主名片
+                  value: profile
+                - label: 文档目录
+                  value: docs-nav
+                - label: 标签云
+                  value: tags
+                - label: 热门文章
+                  value: popular
+                - label: 最近更新
+                  value: recent
+                - label: 站点统计
+                  value: stats
+                - label: 一言签名
+                  value: quote
+                - label: 文章目录
+                  value: toc
+        - $formkit: array
+          name: right_widgets
+          label: 列表页 · 右栏部件
+          help: 首页 / 列表 / 分类 / 标签等非阅读页的右栏；拖拽排序，点「添加」选择部件，不需要可移除
+          value:
+            - value: popular
+            - value: recent
+            - value: tags
+            - value: quote
+          itemLabels:
+            - type: "text"
+              label: "$value.value"
+          children:
+            - $formkit: select
+              name: value
+              id: value
+              key: value
+              label: 部件
+              options:
+                - label: 日期时间
+                  value: clock
+                - label: 博主名片
+                  value: profile
+                - label: 文档目录
+                  value: docs-nav
+                - label: 标签云
+                  value: tags
+                - label: 热门文章
+                  value: popular
+                - label: 最近更新
+                  value: recent
+                - label: 站点统计
+                  value: stats
+                - label: 一言签名
+                  value: quote
+                - label: 文章目录
+                  value: toc
+        - $formkit: array
+          name: post_left_widgets
+          label: 阅读页 · 左栏部件
+          help: 文章 / 文档详情页的左栏；拖拽排序，点「添加」选择部件，不需要可移除
+          value:
+            - value: docs-nav
+          itemLabels:
+            - type: "text"
+              label: "$value.value"
+          children:
+            - $formkit: select
+              name: value
+              id: value
+              key: value
+              label: 部件
+              options:
+                - label: 日期时间
+                  value: clock
+                - label: 博主名片
+                  value: profile
+                - label: 文档目录
+                  value: docs-nav
+                - label: 标签云
+                  value: tags
+                - label: 热门文章
+                  value: popular
+                - label: 最近更新
+                  value: recent
+                - label: 站点统计
+                  value: stats
+                - label: 一言签名
+                  value: quote
+                - label: 文章目录
+                  value: toc
+        - $formkit: array
+          name: post_right_widgets
+          label: 阅读页 · 右栏部件
+          help: 文章 / 文档详情页的右栏，默认显示当前页标题大纲；拖拽排序，点「添加」选择部件，不需要可移除
+          value:
+            - value: toc
+            - value: tags
+            - value: quote
+          itemLabels:
+            - type: "text"
+              label: "$value.value"
+          children:
+            - $formkit: select
+              name: value
+              id: value
+              key: value
+              label: 部件
+              options:
+                - label: 日期时间
+                  value: clock
+                - label: 博主名片
+                  value: profile
+                - label: 文档目录
+                  value: docs-nav
+                - label: 标签云
+                  value: tags
+                - label: 热门文章
+                  value: popular
+                - label: 最近更新
+                  value: recent
+                - label: 站点统计
+                  value: stats
+                - label: 一言签名
+                  value: quote
+                - label: 文章目录
+                  value: toc
+
+    - group: layout
+      label: 布局
+      formSchema:
+        - $formkit: range
+          name: sidebar_width
+          label: 侧边栏宽度
+          help: 左右两侧部件栏同宽，单位 px，仅桌面端生效
+          value: 260
+          min: 220
+          max: 360
+          step: 10
+        - $formkit: switch
+          name: show_breadcrumb
+          label: 显示面包屑导航
+          value: false
+        - $formkit: switch
+          name: show_post_nav
+          label: 显示上一篇 / 下一篇
+          value: true
+        - $formkit: switch
+          name: mobile_two_col
+          label: 窄屏允许双列卡片
+          help: 手机竖屏（560px 以下）开启后列表保持双列，卡片较紧凑；默认关闭为单列
+          value: false
+        - $formkit: range
+          name: content_width
+          label: 正文最大宽度
+          help: 单位 px，控制阅读区宽度
+          value: 900
+          min: 620
+          max: 1000
+          step: 20
+        - $formkit: select
+          name: radius
+          label: 圆角风格
+          value: default
+          options:
+            - label: 标准
+              value: default
+            - label: 更圆润
+              value: large
+            - label: 直角（扁平）
+              value: none
+        - $formkit: radio
+          name: header_style
+          label: 顶栏样式
+          value: solid
+          options:
+            - label: 实色
+              value: solid
+            - label: 毛玻璃
+              value: glass
+            - label: 与背景融合（透明）
+              value: transparent
+
+    - group: footer
+      label: 页脚
+      formSchema:
+        - $formkit: text
+          name: icp
+          label: ICP 备案号
+          help: 留空则不显示
+          value: ""
+        - $formkit: text
+          name: police
+          label: 公安备案号
+          help: 如「京公网安备 11000000000000 号」，留空则不显示
+          value: ""
+        - $formkit: text
+          name: social_rss
+          label: RSS 链接
+          help: 留空则不显示图标；联系方式请在「博主名片」中配置
+          value: ""
+
+    - group: seo
+      label: SEO
+      formSchema:
+        - $formkit: switch
+          name: enable_metadata
+          label: 输出 canonical 与社交分享标签
+          value: true

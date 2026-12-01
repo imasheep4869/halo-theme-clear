@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  友链页面（适配 plugin-links 链接管理插件）
+  路由：/links（?group=分组名 筛选）
+  插件注入变量：
+    linksTitle   页面标题（可空，兜底“友情链接”）
+    group        当前分组 metadata.name，null 表示全部
+    simpleGroups 全部分组列表（metadata.name / spec.displayName）
+    links        当前分组下链接列表（spec.url / displayName / logo / description）
+  布局框架由主题 layout.html 契约提供，本模板只提供 head 与 content 片段。
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN"
+      th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <th:block th:fragment="head">
+    <title th:text="|${linksTitle ?: '友情链接'} - ${site.title}|">友情链接</title>
+  </th:block>
+
+  <th:block th:fragment="content">
+    <div class="links-page">
+      <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+        <a th:href="@{/}">首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current" th:text="${linksTitle ?: '友情链接'}">友情链接</span>
+      </nav>
+
+      <header class="archive-header">
+        <h1 class="archive-title" th:text="${linksTitle ?: '友情链接'}">友情链接</h1>
+        <div class="archive-count" th:if="${links != null}"
+             th:text="${#lists.size(links)} + ' 个链接'">0 个链接</div>
+      </header>
+
+      <!-- 分组筛选：全部 + 各分组 -->
+      <nav class="link-filter" th:if="${simpleGroups != null and !#lists.isEmpty(simpleGroups)}" aria-label="链接分组">
+        <a class="link-filter-chip" th:href="@{/links}" th:classappend="${group == null} ? 'active'">全部</a>
+        <a class="link-filter-chip" th:each="item : ${simpleGroups}"
+           th:href="@{/links(group=${item.metadata.name})}"
+           th:classappend="${group == item.metadata.name} ? 'active'"
+           th:text="${item.spec.displayName}">分组</a>
+      </nav>
+
+      <!-- 友链卡片墙 -->
+      <div class="link-grid" th:if="${links != null and !#lists.isEmpty(links)}">
+        <a class="link-card" th:each="link : ${links}"
+           th:href="@{${link.spec.url}}" target="_blank" rel="noopener noreferrer">
+          <span class="link-card-logo">
+            <img th:if="${not #strings.isEmpty(link.spec.logo)}"
+                 th:src="@{${link.spec.logo}}" th:alt="${link.spec.displayName}" loading="lazy" />
+            <svg th:unless="${not #strings.isEmpty(link.spec.logo)}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M216,48H40A16,16,0,0,0,24,64V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,64H216V192H40Z" opacity="0.2"/>
+              <path d="M128,80a48,48,0,1,0,48,48A48,48,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z"/>
+              <path d="M40,192l32-32,24,24,40-40,40,40,24-24,16,16v16H40Z" opacity="0.35"/>
+            </svg>
+          </span>
+          <span class="link-card-body">
+            <span class="link-card-name" th:text="${link.spec.displayName}">链接名称</span>
+            <span class="link-card-desc" th:if="${not #strings.isEmpty(link.spec.description)}"
+                  th:text="${link.spec.description}">链接描述</span>
+          </span>
+        </a>
+      </div>
+      <div class="empty-state" th:unless="${links != null and !#lists.isEmpty(links)}">暂无链接，敬请期待。</div>
+    </div>
+  </th:block>
+</html>

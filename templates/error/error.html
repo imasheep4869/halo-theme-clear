@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${null}">
+<head th:replace="~{modules/head :: head(title=|${error?.status ?: '404'} - ${site.title}|)}">
+  <title>出错了 - 站点</title>
+</head>
+<body class="error-page">
+  <div class="error-box">
+    <div class="error-code" th:text="${error?.status ?: '404'}">404</div>
+    <h1 class="error-title" th:text="${#strings.defaultString(error?.title, '页面走丢了')}">页面走丢了</h1>
+    <p class="error-detail" th:if="${not #strings.isEmpty(error?.detail)}" th:text="${error.detail}">错误详情</p>
+    <a th:href="@{/}" class="btn btn-primary">返回首页</a>
+  </div>
+  <halo:footer />
+</body>
+</html>

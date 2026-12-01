@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <header th:fragment="header" class="site-header">
+    <div class="header-inner">
+      <button id="sidebar-toggle" class="icon-btn sidebar-toggle" type="button" aria-label="切换目录" title="切换目录">
+        <svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M216,64V192H40V64Z" opacity="0.2"/><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+      </button>
+
+      <a class="brand" th:href="@{/}" th:title="${site.title}">
+        <img th:if="${not #strings.isEmpty(site.logo)}" th:src="${site.logo}" th:alt="${site.title}" class="brand-logo" />
+        <span class="brand-title" th:text="${site.title}">站点标题</span>
+      </a>
+
+      <!-- 顶部站点主栏目：首页 / 项目 / 随笔 / 分类（两级下拉）/ 友链 / 关于；公告与最新动态在三栏上方通栏条 home-topbar -->
+      <nav class="header-nav">
+        <a class="header-nav-link" th:href="@{/}" th:text="首页">首页</a>
+        <a class="header-nav-link" th:href="@{/projects}" th:text="项目">项目</a>
+        <!-- 随笔：指向后台「随笔」分类（/categories/essays） -->
+        <a class="header-nav-link" th:href="@{/categories/essays}" th:text="随笔">随笔</a>
+        <div class="header-cat" th:with="catTree=${categoryFinder.listAsTree()}">
+          <button type="button" class="header-nav-link header-cat-toggle" aria-haspopup="true" aria-expanded="false">
+            <span th:text="分类">分类</span>
+            <svg class="header-cat-arrow" viewBox="0 0 256 256" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M208,96l-80,80L48,96Z" opacity="0.2"/><path d="M215.39,92.94A8,8,0,0,0,208,88H48a8,8,0,0,0-5.66,13.66l80,80a8,8,0,0,0,11.32,0l80-80A8,8,0,0,0,215.39,92.94ZM128,164.69,67.31,104H188.69Z"/></svg>
+          </button>
+          <div class="header-cat-menu" hidden>
+            <th:block th:each="cat : ${catTree}">
+              <div class="header-cat-group">
+                <a class="header-cat-group-title" th:href="@{${cat.status.permalink}}" th:text="${cat.spec.displayName}">大类</a>
+                <div class="header-cat-sub" th:if="${!#lists.isEmpty(cat.children)}">
+                  <a class="header-cat-link" th:each="sub : ${cat.children}"
+                     th:href="@{${sub.status.permalink}}" th:text="${sub.spec.displayName}">小类</a>
+                </div>
+              </div>
+            </th:block>
+          </div>
+        </div>
+        <a class="header-nav-link" th:href="@{/links}" th:text="友链">友链</a>
+        <a class="header-nav-link" th:href="@{/about}" th:text="关于">关于</a>
+      </nav>
+
+      <div class="header-spacer"></div>
+
+      <div class="header-actions">
+        <!-- 桌面内联搜索：点击聚焦直接输入，结果在下方下拉 -->
+        <div class="header-search" th:if="${theme.config?.general?.enable_search ?: true}">
+          <svg class="header-search-icon" viewBox="0 0 256 256" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+          <input id="header-search-input" type="search" autocomplete="off"
+                 th:placeholder="${theme.config?.general?.search_placeholder ?: '搜索文档...'}" />
+          <div id="header-search-results" class="header-search-results" hidden></div>
+        </div>
+
+        <button id="search-toggle" class="icon-btn" type="button" aria-label="搜索" title="搜索" th:if="${theme.config?.general?.enable_search ?: true}">
+          <svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+        </button>
+
+        <div class="header-action-group">
+          <a class="icon-btn" th:href="@{/archives}" aria-label="归档" title="归档">
+            <svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M216,96v96a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V96Z" opacity="0.2"/><path d="M224,48H32A16,16,0,0,0,16,64V88a16,16,0,0,0,16,16v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V104a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM208,192H48V104H208ZM224,88H32V64H224V88ZM96,136a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,136Z"/></svg>
+          </a>
+
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>
+          </button>
+
+          <th:block th:if="${theme.config?.general?.enable_login_entry ?: true}">
+            <!-- 已登录：直达控制台 -->
+            <a class="icon-btn" th:if="${#authentication.name != 'anonymousUser'}"
+               th:href="@{/console}" aria-label="后台管理" title="进入后台" target="_blank" rel="noopener">
+              <svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M128,116a36,36,0,1,1,36-36A36,36,0,0,1,128,116Zm0-56a20,20,0,1,0,20,20A20,20,0,0,0,128,60Z" opacity="0.35"/>
+                <path d="M128,108a28,28,0,1,0-28-28A28,28,0,0,0,128,108Z"/>
+                <path d="M182,196a54,54,0,0,0-108,0Z" opacity="0.35"/>
+                <path d="M128,140a40,40,0,0,1,40,40,8,8,0,0,1-16,0,24,24,0,0,0-48,0,8,8,0,0,1-16,0A40,40,0,0,1,128,140Z"/>
+              </svg>
+            </a>
+            <!-- 未登录：点击在本页弹出登录小框（内嵌原生登录页，不跳转新页面） -->
+            <button id="login-open-btn" class="icon-btn" type="button"
+                    th:if="${#authentication.name == 'anonymousUser'}"
+                    aria-label="登录" title="登录">
+              <svg viewBox="0 0 256 256" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M128,116a36,36,0,1,1,36-36A36,36,0,0,1,128,116Zm0-56a20,20,0,1,0,20,20A20,20,0,0,0,128,60Z" opacity="0.35"/>
+                <path d="M128,108a28,28,0,1,0-28-28A28,28,0,0,0,128,108Z"/>
+                <path d="M182,196a54,54,0,0,0-108,0Z" opacity="0.35"/>
+                <path d="M128,140a40,40,0,0,1,40,40,8,8,0,0,1-16,0,24,24,0,0,0-48,0,8,8,0,0,1-16,0A40,40,0,0,1,128,140Z"/>
+              </svg>
+            </button>
+          </th:block>
+        </div>
+      </div>
+    </div>
+
+    <!-- 阅读进度条：居中对称填充，纯色渐变，无波纹动画 -->
+    <div class="header-progress" aria-hidden="true">
+      <div class="hp-fill"></div>
+    </div>
+
+
+    <!-- 回到顶部悬浮按钮（全局） -->
+    <th:block th:replace="~{modules/floating-actions :: fab-top}"></th:block>
+
+    <!-- 全站搜索弹层 -->
+    <div id="search-modal" class="search-modal" hidden th:if="${theme.config?.general?.enable_search ?: true}">
+      <div class="search-backdrop" data-close-search></div>
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索">
+        <div class="search-bar">
+          <svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+          <input id="search-input" type="search" autocomplete="off"
+                 th:placeholder="${theme.config?.general?.search_placeholder ?: '搜索文档...'}" />
+          <button class="search-close" type="button" data-close-search aria-label="关闭">ESC</button>
+        </div>
+        <div id="search-results" class="search-results">
+          <p class="search-hint" th:text="${theme.config?.general?.search_placeholder ?: '输入关键词搜索文档...'}">输入关键词搜索文档...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 登录弹层：本页内嵌原生登录页，不跳转新页面；仅未登录时渲染 -->
+    <div id="login-modal" class="login-modal" hidden
+         th:if="${(theme.config?.general?.enable_login_entry ?: true) and (#authentication.name == 'anonymousUser')}">
+      <div class="login-backdrop" data-close-login></div>
+      <div class="login-dialog" role="dialog" aria-modal="true" aria-label="登录">
+        <div class="login-dialog-head">
+          <span class="login-dialog-title">登录后台</span>
+          <button class="login-close" type="button" data-close-login aria-label="关闭">
+            <svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M187.31,68.69a8,8,0,0,0-11.32,0L128,116.69,79.31,68.69a8,8,0,0,0-11.32,11.32L116.69,128,68,176.69a8,8,0,1,0,11.32,11.32L128,139.31l48.69,48.7a8,8,0,0,0,11.32-11.32L139.31,128l48.7-48.69A8,8,0,0,0,187.31,68.69Z"/></svg>
+          </button>
+        </div>
+        <div class="login-dialog-body">
+          <iframe id="login-frame" title="登录" scrolling="auto" allow="clipboard-read; clipboard-write"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- 搜索索引：服务端内联全部已发布文章，前端提取标题/链接/摘要建立本地索引 -->
+    <script th:inline="javascript" th:if="${theme.config?.general?.enable_search ?: true}">
+      window.__folioPosts = /*[[${postFinder.listAll()}]]*/ [];
+    </script>
+  </header>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${site.url + category.status.permalink}">
+<head th:replace="~{modules/head :: head(title=|${category.spec.displayName} - ${site.title}|)}">
+  <title>分类 - 站点</title>
+</head>
+<body>
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="layout">
+    <div th:replace="~{modules/sidebar :: sidebar(currentName=${null}, order=${theme.config?.widgets?.left_widgets})}"></div>
+
+    <main class="main-content">
+      <div class="content-wrap">
+        <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+          <a th:href="@{/}">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" th:text="${category.spec.displayName}">分类</span>
+        </nav>
+
+        <header class="archive-header">
+          <h1 class="archive-title" th:text="${category.spec.displayName}">分类名称</h1>
+          <p class="archive-desc" th:if="${not #strings.isEmpty(category.spec.description)}"
+             th:text="${category.spec.description}">分类描述</p>
+          <div class="archive-count" th:text="${(category.postCount != null ? category.postCount : 0)} + ' 篇文档'">0 篇文档</div>
+        </header>
+
+        <div class="post-list">
+          <th:block th:each="post : ${posts.items}">
+            <div th:replace="~{modules/post-card :: post-card(post=${post})}"></div>
+          </th:block>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(posts.items)}">该分类下暂无文档。</div>
+        <div th:replace="~{modules/pagination :: pagination(page=${posts})}"></div>
+
+      </div>
+    </main>
+
+    <aside th:replace="~{modules/right-widgets :: right-widgets(order=${theme.config?.widgets?.right_widgets})}"></aside>
+  </div>
+
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <halo:footer />
+</body>
+</html>

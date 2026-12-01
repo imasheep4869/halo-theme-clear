@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${site.url + '/categories'}">
+<head th:replace="~{modules/head :: head(title=|分类 - ${site.title}|)}">
+  <title>分类 - 站点</title>
+</head>
+<body>
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="layout">
+    <div th:replace="~{modules/sidebar :: sidebar(currentName=${null}, order=${theme.config?.widgets?.left_widgets})}"></div>
+
+    <main class="main-content">
+      <div class="content-wrap">
+        <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+          <a th:href="@{/}">首页</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">分类</span>
+        </nav>
+
+        <header class="archive-header">
+          <h1 class="archive-title">全部分类</h1>
+          <div class="archive-count" th:text="${categories.size()} + ' 个分类'">0 个分类</div>
+        </header>
+
+        <div class="category-grid">
+          <a th:each="cat : ${categories}" th:href="@{${cat.status.permalink}}" class="category-card">
+            <div class="category-card-icon">
+              <svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M128,80H32V56a8,8,0,0,1,8-8H92.69a8,8,0,0,1,5.65,2.34Z" opacity="0.2"/><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM92.69,56l16,16H40V56ZM216,200H40V88H216Z"/></svg>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-name" th:text="${cat.spec.displayName}">分类名</div>
+              <div class="category-card-count" th:text="${cat.postCount} + ' 篇文档'">0 篇文档</div>
+            </div>
+            <svg class="category-card-arrow" viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M176,128,96,208V48Z" opacity="0.2"/><path d="M181.66,122.34l-80-80A8,8,0,0,0,88,48V208a8,8,0,0,0,13.66,5.66l80-80A8,8,0,0,0,181.66,122.34ZM104,188.69V67.31L164.69,128Z"/></svg>
+          </a>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(categories)}">暂无分类。</div>
+
+      </div>
+    </main>
+    <aside th:replace="~{modules/right-widgets :: right-widgets(order=${theme.config?.widgets?.right_widgets})}"></aside>
+  </div>
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <halo:footer />
+</body>
+</html>

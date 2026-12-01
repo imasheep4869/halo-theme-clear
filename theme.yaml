@@ -1,0 +1,31 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-folio
+spec:
+  displayName: 清简 Clear
+  author:
+    name: Folio Team
+    website: https://www.halo.run
+  description: 一个简洁现代的文档 / 知识库主题，支持分类树侧边栏、文章目录、明暗主题与全文搜索。
+  logo: /themes/theme-folio/assets/img/logo.png
+  settingName: theme-folio-setting
+  configMapName: theme-folio-configmap
+  customTemplates:
+    post:
+      - name: 文档页
+        description: 适合知识库文档的文章模板（无封面大图，专注阅读）
+        file: post_doc.html
+    category:
+      - name: 知识库
+        description: 将分类作为知识库入口，展示该分类下的文档索引
+        file: category_docs.html
+    page:
+      - name: 项目展示
+        description: 项目作品卡片墙与数量统计页
+        file: projects.html
+  version: 1.0.2
+  requires: ">=2.26.0"
+  license:
+    - name: MIT
+      url: https://opensource.org/licenses/MIT

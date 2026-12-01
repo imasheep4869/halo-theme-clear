@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+  页面头部片段：
+  - head(title)                  主题自身页面使用（完整的 <head> 标签）
+  - head-content(title, extra)   页面布局契约 layout.html 使用（仅 <head> 内部内容）
+
+  两者共用同一份 head 内容，避免插件页面与主题页面的样式 / 主题配置分叉。
+  extra 为调用方（插件页面）传入的头部片段，传入时应自带最终 <title>。
+-->
+<head th:fragment="head(title)">
+  <th:block th:replace="~{modules/head :: head-content(title=${title}, extra=${null})}"></th:block>
+</head>
+<body>
+  <th:block th:fragment="head-content(title, extra)">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 标记脚本可用：仅在 html.js 下才预置入场动效起点，禁用脚本时卡片默认可见 -->
+    <script>document.documentElement.classList.add('js');</script>
+    <!-- 列表布局配置：卡片布局方向、窄屏是否允许双列（供 CSS 读取） -->
+    <script th:inline="javascript">
+      document.documentElement.dataset.cardLayout = /*[[${theme.config?.appearance?.card_layout ?: 'auto'}]]*/'auto';
+      document.documentElement.dataset.mobileGrid = (/*[[${theme.config?.layout?.mobile_two_col ?: false}]]*/false) ? 'on' : 'off';
+      document.documentElement.dataset.heroMobile = (/*[[${theme.config?.appearance?.hero_hide_on_mobile ?: false}]]*/false) ? 'on' : 'off';
+      var __heroSrc = /*[[${theme.config?.appearance?.hero_image_url ?: (theme.config?.appearance?.hero_image ?: '')}]]*/'';
+      document.documentElement.dataset.heroEmpty = (!__heroSrc || __heroSrc === 'none') ? 'on' : 'off';
+      var __bt = /*[[${theme.config?.appearance?.bg_type ?: ''}]]*/'';
+      document.documentElement.dataset.bgShader = (__bt && __bt.indexOf('shader-') === 0) ? __bt.substring(7) : '';
+    </script>
+    <!-- 契约约定：调用方提供 head 片段时自带 title 标签，此处不再输出，避免同一页面出现双标题 -->
+    <title th:if="${extra == null}" th:text="${title} ?: ${site.title}">清简 Clear</title>
+
+    <!-- 基础样式表（变量默认值在此定义，主题配置在其后覆盖） -->
+    <link rel="stylesheet" th:href="@{/assets/css/style.css(v=${theme.spec.version})}" />
+
+    <!-- 主题配置：配色、字号、背景、布局尺寸（来自主题设置） -->
+    <!-- 注意：本 style 块必须位于 style.css 之后，才能覆盖其中的 :root 默认值 -->
+    <th:block th:with="bgImage=${theme.config?.appearance?.bg_image_url ?: (theme.config?.appearance?.bg_image ?: 'none')},
+                    bgType=${theme.config?.appearance?.bg_type ?: 'linen-mist'},
+                    bgTile=${bgType.startsWith('shader-') or bgType == 'plain' or (bgType == 'image' and bgImage == 'none') ? 'none' : (bgType == 'image' ? ('url(&quot;' + bgImage + '&quot;)') : (bgType == 'linen-warm' ? 'url(&quot;../img/linen-warm.jpg&quot;)' : 'url(&quot;../img/linen-mist.jpg&quot;)'))},
+                    bgRepeat=${bgType == 'image' ? 'no-repeat' : 'repeat'},
+                    bgSize=${bgType == 'image' ? 'cover' : '512px 512px'}">
+    <style th:inline="text">
+      :root {
+        /* 旧版内置蓝 #2563eb 与旧绿 #2e9d70 视为「未自定义」，平滑迁移到当前默认薄荷绿；
+           用户自定义的任何其它颜色都原样生效 */
+        --accent-base: [(${theme.config?.appearance?.accent_color != null and theme.config?.appearance?.accent_color != '' and theme.config?.appearance?.accent_color != '#2563eb' and theme.config?.appearance?.accent_color != '#2e9d70' ? theme.config?.appearance?.accent_color : '#13a86a'})];
+        --content-font-size: [(${theme.config?.appearance?.font_size ?: '16'})]px;
+        --color-scheme: [(${theme.config?.appearance?.color_scheme ?: 'light'})];
+
+        /* 自定义背景图：外链优先，其次附件；空则 none */
+        --bg-image: [(${bgImage})];
+        /* 背景类型派生的平铺纹理变量 */
+        --bg-tile: [(${bgTile})];
+        --bg-repeat: [(${bgRepeat})];
+        --bg-size: [(${bgSize})];
+
+        /* 布局尺寸 */
+        --sidebar-w: [(${theme.config?.layout?.sidebar_width ?: 260})]px;
+        --content-max: [(${theme.config?.layout?.content_width ?: 900})]px;
+
+        /* 圆角风格 */
+        --radius: [(${theme.config?.layout?.radius == 'large' ? '16px' : (theme.config?.layout?.radius == 'none' ? '0px' : '12px')})];
+        --radius-sm: [(${theme.config?.layout?.radius == 'large' ? '10px' : (theme.config?.layout?.radius == 'none' ? '0px' : '6px')})];
+        --radius-lg: [(${theme.config?.layout?.radius == 'large' ? '20px' : (theme.config?.layout?.radius == 'none' ? '0px' : '16px')})];
+
+        /* 顶栏样式 */
+        --header-bg-color: [(${theme.config?.layout?.header_style == 'transparent' ? 'transparent' : 'var(--header-bg)'})];
+        --header-blur: [(${theme.config?.layout?.header_style == 'glass' ? 'saturate(180%) blur(12px)' : 'none'})];
+        --header-border: [(${theme.config?.layout?.header_style == 'transparent' ? 'transparent' : 'var(--border)'})];
+        --header-shadow: [(${theme.config?.layout?.header_style == 'transparent' ? 'none' : 'var(--shadow-md)'})];
+
+        --profile-display: block;
+        --profile-shape: [(${theme.config?.profile?.avatar_shape == 'square' ? '0' : (theme.config?.profile?.avatar_shape == 'rounded' ? '12px' : '50%')})];
+      }
+    </style>
+    </th:block>
+
+    <!-- canonical / 社交分享标签，可通过主题设置关闭 -->
+    <th:block th:if="${theme.config?.seo?.enable_metadata ?: true}">
+      <link rel="canonical" th:href="${canonicalUrl}" th:if="${canonicalUrl}" />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" th:content="${site.title}" />
+      <meta property="og:title" th:content="${title} ?: ${site.title}" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" th:content="${title} ?: ${site.title}" />
+    </th:block>
+
+    <script th:src="@{/assets/js/ps-mesh.js(v=${theme.spec.version})}" defer></script>
+    <script th:src="@{/assets/js/tagcloud.js(v=${theme.spec.version})}" defer></script>
+    <script th:src="@{/assets/js/main.js(v=${theme.spec.version})}" defer></script>
+
+    <!-- 插件页面传入的头部片段（页面 title / meta / 额外资源）
+         注意：th:replace 的优先级高于 th:if，必须把 th:if 放在外层元素上，
+         否则 extra 为 null 时 Thymeleaf 仍会尝试解析 ${extra} 而报错。 -->
+    <th:block th:if="${extra != null}">
+      <th:block th:replace="${extra}" />
+    </th:block>
+  </th:block>
+</body>
+</html>

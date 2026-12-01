@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- 通用分页片段，page 为 UrlContextListResult -->
+  <nav th:fragment="pagination(page)" class="pagination" th:if="${page != null and (page.hasPrevious() or page.hasNext())}">
+    <a th:if="${page.hasPrevious()}" th:href="@{${page.prevUrl}}" class="page-btn" aria-label="上一页">
+      <svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M160,48V208L80,128Z" opacity="0.2"/><path d="M163.06,40.61a8,8,0,0,0-8.72,1.73l-80,80a8,8,0,0,0,0,11.32l80,80A8,8,0,0,0,168,208V48A8,8,0,0,0,163.06,40.61ZM152,188.69,91.31,128,152,67.31Z"/></svg>
+    </a>
+    <span class="page-info" th:text="${page.page + 1} + ' / ' + ${page.totalPages}">1 / 1</span>
+    <a th:if="${page.hasNext()}" th:href="@{${page.nextUrl}}" class="page-btn" aria-label="下一页">
+      <svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M176,128,96,208V48Z" opacity="0.2"/><path d="M181.66,122.34l-80-80A8,8,0,0,0,88,48V208a8,8,0,0,0,13.66,5.66l80-80A8,8,0,0,0,181.66,122.34ZM104,188.69V67.31L164.69,128Z"/></svg>
+    </a>
+  </nav>
+</body>
+</html>

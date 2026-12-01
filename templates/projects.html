@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  项目展示页（后台页面绑定本模板，permalink 建议 /projects）
+  后端不调用 Finder，避免单页面上下文渲染中断；列表数据复用 header 内联的 window.__folioPosts，
+  由前端按「作品案例」分类（category-nwifzlyk）过滤渲染。更换分类只需改下面脚本里的 CATEGORY_NAME。
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN"
+      th:with="canonicalUrl=${site.url + '/projects'}">
+<head th:replace="~{modules/head :: head(title=|项目 - ${site.title}|)}">
+  <title>项目 - 站点</title>
+</head>
+<body class="projects-page">
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="layout layout-full">
+    <main class="main-content">
+      <div class="content-wrap">
+        <nav class="breadcrumb" th:if="${theme.config?.layout?.show_breadcrumb ?: false}">
+          <a th:href="@{/}">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">项目</span>
+        </nav>
+
+        <header class="archive-header">
+          <h1 class="archive-title">项目</h1>
+          <div class="archive-count"><span id="project-count">0</span> 个项目</div>
+        </header>
+
+        <div class="project-grid" id="project-grid"></div>
+
+      </div>
+    </main>
+  </div>
+
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <script>
+    (function () {
+      var CATEGORY_NAME = 'category-nwifzlyk';
+      var grid = document.getElementById('project-grid');
+      var countEl = document.getElementById('project-count');
+      if (!grid) return;
+
+      var posts = (window.__folioPosts || []).filter(function (p) {
+        return (p.spec && p.spec.categories || []).indexOf(CATEGORY_NAME) >= 0;
+      });
+
+      if (countEl) countEl.textContent = posts.length;
+
+      if (!posts.length) {
+        grid.innerHTML = '<div class="empty-state">暂无项目，去后台「作品案例」分类发布第一篇吧。</div>';
+        return;
+      }
+
+      var emptyCover =
+        '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">' +
+        '<path d="M216,48H40A16,16,0,0,0,24,64V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,64H216V192H40Z" opacity="0.18"/>' +
+        '<path d="M128,80a48,48,0,1,0,48,48A48,48,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z"/>' +
+        '<path d="M40,192l32-32,24,24,40-40,40,40,24-24,16,16v16H40Z" opacity="0.3"/>' +
+        '</svg>';
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      posts.forEach(function (p) {
+        var spec = p.spec || {};
+        var status = p.status || {};
+        var cover = spec.cover || '';
+        var coverHtml = cover
+          ? '<div class="project-card-cover"><img src="' + esc(cover) + '" alt="' + esc(spec.title) + '" loading="lazy" /></div>'
+          : '<div class="project-card-cover project-card-cover--empty" aria-hidden="true">' + emptyCover + '</div>';
+
+        var date = spec.publishTime ? String(spec.publishTime).slice(0, 10) : '';
+        var visit = (p.stats && p.stats.visit) != null ? p.stats.visit : 0;
+        var excerpt = status.excerpt ? '<p class="project-card-excerpt">' + esc(status.excerpt) + '</p>' : '';
+
+        var card = document.createElement('a');
+        card.className = 'project-card';
+        card.href = status.permalink || '#';
+        card.innerHTML =
+          coverHtml +
+          '<div class="project-card-body">' +
+            '<h3 class="project-card-title">' + esc(spec.title) + '</h3>' +
+            excerpt +
+            '<div class="project-card-meta">' +
+              (date ? '<span class="meta-item"><time datetime="' + date + '">' + date + '</time></span>' : '') +
+              '<span class="meta-item"><span class="meta-num">' + visit + '</span><span>阅读</span></span>' +
+            '</div>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+
+  <halo:footer />
+</body>
+</html>

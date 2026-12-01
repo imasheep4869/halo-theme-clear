@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- 文章列表卡片；有封面时左侧横排缩略图，无封面保持纯文字列表 -->
+  <article th:fragment="post-card(post)" class="post-card"
+           th:classappend="${(theme.config?.appearance?.show_cover ?: true) and not #strings.isEmpty(post.spec.cover)} ? 'has-cover' : ''"
+           th:attr="data-visit=${post.stats != null ? post.stats.visit : 0},
+                    data-pub=${post.spec.publishTime},
+                    data-updated=${post.status.lastModifyTime ?: post.spec.publishTime},
+                    data-cats=${#strings.listJoin(post.categories.![metadata.name], ',')}">
+    <a class="post-card-cover"
+       th:if="${(theme.config?.appearance?.show_cover ?: true) and not #strings.isEmpty(post.spec.cover)}"
+       th:href="@{${post.status.permalink}}">
+      <img th:src="${post.spec.cover}" th:alt="${post.spec.title}" loading="lazy" />
+    </a>
+    <div class="post-card-body">
+      <a class="post-card-title" th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">文章标题</a>
+      <p class="post-card-excerpt" th:if="${not #strings.isEmpty(post.status.excerpt)}"
+         th:text="${post.status.excerpt}">文章摘要</p>
+      <div class="post-card-meta">
+        <span class="meta-item" th:if="${post.spec.publishTime}">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity="0.2"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88v64a8,8,0,0,1-16,0V132.94l-4.42,2.22a8,8,0,0,1-7.16-14.32l16-8A8,8,0,0,1,112,120Zm59.16,30.45L152,176h16a8,8,0,0,1,0,16H136a8,8,0,0,1-6.4-12.8l28.78-38.37A8,8,0,1,0,145.07,132a8,8,0,1,1-13.85-8A24,24,0,0,1,176,136,23.76,23.76,0,0,1,171.16,150.45Z"/></svg>
+          <time th:datetime="${post.spec.publishTime}"
+                th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd')}">2024-01-01</time>
+        </span>
+        <span class="meta-item">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+          <span class="meta-num" th:text="${post.stats != null and post.stats.visit != null ? post.stats.visit : 0}">0</span>
+        </span>
+        <span class="meta-item">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,64V192a8,8,0,0,1-8,8H80L45.15,230.11A8,8,0,0,1,32,224V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z" opacity="0.2"/><path d="M116,128a12,12,0,1,1,12,12A12,12,0,0,1,116,128ZM84,140a12,12,0,1,0-12-12A12,12,0,0,0,84,140Zm88,0a12,12,0,1,0-12-12A12,12,0,0,0,172,140Zm60-76V192a16,16,0,0,1-16,16H83l-32.6,28.16-.09.07A15.89,15.89,0,0,1,40,240a16.13,16.13,0,0,1-6.8-1.52A15.85,15.85,0,0,1,24,224V64A16,16,0,0,1,40,48H216A16,16,0,0,1,232,64ZM40,224h0ZM216,64H40V224l34.77-30A8,8,0,0,1,80,192H216Z"/></svg>
+          <span class="meta-num" th:text="${post.stats != null and post.stats.comment != null ? post.stats.comment : 0}">0</span>
+        </span>
+        <span class="meta-item">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M80,104V208H32a8,8,0,0,1-8-8V112a8,8,0,0,1,8-8Z" opacity="0.2"/><path d="M234,80.12A24,24,0,0,0,216,72H160V56a40,40,0,0,0-40-40,8,8,0,0,0-7.16,4.42L75.06,96H32a16,16,0,0,0-16,16v88a16,16,0,0,0,16,16H204a24,24,0,0,0,23.82-21l12-96A24,24,0,0,0,234,80.12ZM32,112H72v88H32ZM223.94,97l-12,96a8,8,0,0,1-7.94,7H88V105.89l36.71-73.43A24,24,0,0,1,144,56V80a8,8,0,0,0,8,8h64a8,8,0,0,1,7.94,9Z"/></svg>
+          <span class="meta-num" th:text="${post.stats != null and post.stats.upvote != null ? post.stats.upvote : 0}">0</span>
+        </span>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

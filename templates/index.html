@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN" th:with="canonicalUrl=${site.url}">
+<head th:replace="~{modules/head :: head(title=${site.title})}">
+  <title>站点标题</title>
+</head>
+<body class="home-page">
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <!-- 首页通栏 Hero：图 / 视频自动识别，留空则渐变兜底 -->
+  <section class="home-hero"
+           th:with="heroSrc=${theme.config?.appearance?.hero_image_url ?: (theme.config?.appearance?.hero_image ?: '')},
+                    heroIsVideo=${!#strings.isEmpty(heroSrc) and (#strings.contains(#strings.toLowerCase(heroSrc), '.mp4') or #strings.contains(#strings.toLowerCase(heroSrc), '.webm') or #strings.contains(#strings.toLowerCase(heroSrc), '.ogg') or #strings.contains(#strings.toLowerCase(heroSrc), '.mov'))}">
+    <video th:if="${!#strings.isEmpty(heroSrc) and heroIsVideo}" class="home-hero-bg" th:src="${heroSrc}"
+           autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <img th:if="${!#strings.isEmpty(heroSrc) and !heroIsVideo}" th:src="${heroSrc}" class="home-hero-bg" th:alt="${site.title}"/>
+    <div class="home-hero-ph" th:if="${#strings.isEmpty(heroSrc)}" aria-hidden="true"></div>
+    <div class="home-hero-overlay" aria-hidden="true"></div>
+    <!-- 首屏壁纸叠加纹理：类型由后台「首屏背景叠加纹理」选择 -->
+    <div class="home-hero-texture"
+         th:if="${theme.config?.appearance?.hero_texture != null and theme.config?.appearance?.hero_texture != 'none'}"
+         th:classappend="|th-texture-${theme.config?.appearance?.hero_texture}|"
+         aria-hidden="true"></div>
+    <!-- 底部流动波浪：两层错速横移，衔接壁纸与正文底色 -->
+    <div class="hero-wave" aria-hidden="true">
+      <svg class="hero-wave-layer hero-wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,62 C240,22 480,102 720,62 C960,22 1200,102 1440,62 C1680,22 1920,102 2160,62 C2400,22 2640,102 2880,62 L2880,120 L0,120 Z"/>
+      </svg>
+      <svg class="hero-wave-layer hero-wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,72 C240,36 480,108 720,72 C960,36 1200,108 1440,72 C1680,36 1920,108 2160,72 C2400,36 2640,108 2880,72 L2880,120 L0,120 Z"/>
+      </svg>
+    </div>
+    <div class="home-hero-inner">
+      <h1 class="home-hero-title" th:text="${site.title}">站点标题</h1>
+      <p class="home-hero-sub"
+         th:text="${!#strings.isEmpty(site.subtitle)} ? ${site.subtitle} : '记录与分享我的文档、笔记与思考。'">站点副标题</p>
+    </div>
+    <!-- 下滑进入正文：壁纸底部居中向下箭头 -->
+    <a class="hero-scroll-down" href="#indexPosition" aria-label="下滑查看正文">
+      <svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M208,56l-80,80L48,56Z" opacity="0.2"/><path d="M213.66,141.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,204.69l74.34-74.35a8,8,0,0,1,11.32,11.32Zm-171.32-80A8,8,0,0,1,48,48H208a8,8,0,0,1,5.66,13.66l-80,80a8,8,0,0,1-11.32,0Zm25,2.34L128,124.69,188.69,64Z"/></svg>
+    </a>
+  </section>
+
+  <div class="layout" id="indexPosition">
+    <!-- 三栏上方通栏条：左 2/3 瞬间 · 右 1/3 站点统计（公告已移入右栏部件） -->
+    <div class="home-topbar"
+         th:with="moments=${momentFinder != null ? momentFinder.list({page: 1, size: 1}) : null},
+                  siteStats=${siteStatsFinder.getStats()}">
+      <!-- 左：最新一条瞬间（无数据或瞬间插件未启用则不显示） -->
+      <a class="topbar-moment"
+         th:if="${moments != null and !#lists.isEmpty(moments.items)}"
+         th:href="@{/moments}"
+         th:with="m=${moments.items[0]},
+                  mRaw=${#strings.trim((m.spec.content.raw ?: m.spec.content.html ?: '').replaceAll('<[^>]*>', '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>'))}">
+        <span class="topbar-moment-label">
+          <svg class="topbar-moment-icon" viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M224,128A96,96,0,0,1,79.93,211.11h0L42.54,223.58a8,8,0,0,1-10.12-10.12l12.47-37.39h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>瞬间
+        </span>
+        <span class="topbar-moment-text" th:text="${#strings.abbreviate(mRaw, 28)}">最新瞬间</span>
+      </a>
+
+      <!-- 右：站点统计（文章 / 评论 / 阅读 / 点赞，各配马卡龙色与双色图标） -->
+      <div class="topbar-stats">
+        <span class="topbar-stat stat-post">
+          <svg class="topbar-stat-icon" viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M232,56V200H160a32,32,0,0,0-32,32,32,32,0,0,0-32-32H24V56H96a32,32,0,0,1,32,32,32,32,0,0,1,32-32Z" opacity="0.2"/><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg>
+          <b class="topbar-stat-num" th:text="${siteStats != null and siteStats.post != null ? siteStats.post : 0}">0</b>
+          <i class="topbar-stat-label">文章</i>
+        </span>
+        <span class="topbar-stat stat-comment">
+          <svg class="topbar-stat-icon" viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M224,64V192a8,8,0,0,1-8,8H80L45.15,230.11A8,8,0,0,1,32,224V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z" opacity="0.2"/><path d="M116,128a12,12,0,1,1,12,12A12,12,0,0,1,116,128ZM84,140a12,12,0,1,0-12-12A12,12,0,0,0,84,140Zm88,0a12,12,0,1,0-12-12A12,12,0,0,0,172,140Zm60-76V192a16,16,0,0,1-16,16H83l-32.6,28.16-.09.07A15.89,15.89,0,0,1,40,240a16.13,16.13,0,0,1-6.8-1.52A15.85,15.85,0,0,1,24,224V64A16,16,0,0,1,40,48H216A16,16,0,0,1,232,64ZM40,224h0ZM216,64H40V224l34.77-30A8,8,0,0,1,80,192H216Z"/></svg>
+          <b class="topbar-stat-num" th:text="${siteStats != null and siteStats.comment != null ? siteStats.comment : 0}">0</b>
+          <i class="topbar-stat-label">评论</i>
+        </span>
+        <span class="topbar-stat stat-visit">
+          <svg class="topbar-stat-icon" viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+          <b class="topbar-stat-num" th:text="${siteStats != null and siteStats.visit != null ? siteStats.visit : 0}">0</b>
+          <i class="topbar-stat-label">阅读</i>
+        </span>
+        <span class="topbar-stat stat-upvote">
+          <svg class="topbar-stat-icon" viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M80,104V208H32a8,8,0,0,1-8-8V112a8,8,0,0,1,8-8Z" opacity="0.2"/><path d="M234,80.12A24,24,0,0,0,216,72H160V56a40,40,0,0,0-40-40,8,8,0,0,0-7.16,4.42L75.06,96H32a16,16,0,0,0-16,16v88a16,16,0,0,0,16,16H204a24,24,0,0,0,23.82-21l12-96A24,24,0,0,0,234,80.12ZM32,112H72v88H32ZM223.94,97l-12,96a8,8,0,0,1-7.94,7H88V105.89l36.71-73.43A24,24,0,0,1,144,56V80a8,8,0,0,0,8,8h64a8,8,0,0,1,7.94,9Z"/></svg>
+          <b class="topbar-stat-num" th:text="${siteStats != null and siteStats.upvote != null ? siteStats.upvote : 0}">0</b>
+          <i class="topbar-stat-label">点赞</i>
+        </span>
+      </div>
+    </div>
+
+    <div th:replace="~{modules/sidebar :: sidebar(currentName=${null}, order=${theme.config?.widgets?.left_widgets})}"></div>
+
+    <main class="main-content">
+      <div class="content-wrap">
+        <!-- 最近更新：显式调用 postFinder，避免依赖首页注入的 posts 变量 -->
+        <section class="section" th:with="recent=${postFinder.list({page: 1, size: 30})},
+                                          catList=${categoryFinder.listAll()},
+                                          perPage=${theme.config?.general?.home_posts_per_page ?: 5}">
+          <div class="section-toolbar">
+            <!-- 最新文章：默认入口，展示最近更新文章 -->
+            <button type="button" class="sort-btn home-cat-link cat-filter active" data-sort="latest"
+                    th:attr="data-cat='', data-permalink=@{/archives}">最新文章</button>
+            <!-- 分类快捷入口：点击在下方列表过滤展示，不跳转；超出数量后由查看全部进入分类页 -->
+            <nav class="home-cats" th:if="${!#lists.isEmpty(catList)}" aria-label="文章分类">
+              <div class="home-cats-list">
+                <button type="button" class="home-cat-link cat-filter" th:each="cat : ${catList}"
+                        th:attr="data-cat=${cat.metadata.name}, data-permalink=${cat.status.permalink}">
+                  <span th:text="${cat.spec.displayName}">分类</span>
+                </button>
+              </div>
+            </nav>
+            <div class="toolbar-actions">
+              <div class="view-group" role="group" aria-label="视图切换">
+                <button type="button" class="view-btn active" data-view="list" title="一栏显示" aria-label="一栏显示">
+                  <svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M216,64V192H88V64Z" opacity="0.2"/><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,1,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,1,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg>
+                </button>
+                <button type="button" class="view-btn" data-view="grid" title="两栏显示" aria-label="两栏显示">
+                  <svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" opacity="0.2"/><path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="post-list" id="post-list" th:attr="data-per-page=${perPage}">
+            <!-- th:replace 优先级高于 th:each，必须把遍历放外层元素 -->
+            <th:block th:each="post : ${recent.items}">
+              <article th:replace="~{modules/post-card :: post-card(post=${post})}"></article>
+            </th:block>
+          </div>
+          <div class="empty-state" th:if="${#lists.isEmpty(recent.items)}">暂无文章，去后台发布第一篇文档吧。</div>
+          <div class="section-more" id="section-more" style="display:none"><a th:href="@{/archives}" class="more-link" id="more-link">查看全部文章 <span aria-hidden="true">→</span></a></div>
+        </section>
+
+      </div>
+    </main>
+
+    <aside th:replace="~{modules/right-widgets :: right-widgets(order=${theme.config?.widgets?.right_widgets})}"></aside>
+  </div>
+
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <halo:footer />
+</body>
+</html>

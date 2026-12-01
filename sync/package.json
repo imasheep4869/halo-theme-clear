@@ -1,0 +1,20 @@
+{
+  "name": "folio-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "批量把本地 Markdown 笔记同步到 Halo 站点",
+  "scripts": {
+    "sync": "node sync-api.js",
+    "dry-run": "node sync-api.js ./examples --dry-run",
+    "sync:cli": "node sync.js"
+  },
+  "dependencies": {
+    "@halo-dev/cli": "^1.4.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.3.3",
+    "markdown-it-anchor": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
