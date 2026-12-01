@@ -10,7 +10,7 @@
 [![requires](https://img.shields.io/badge/Halo-%3E%3D%202.26.0-blue)](./theme.yaml)
 [![license](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
 
-[源码仓库](https://github.com/imasheep4869/halo-theme-folio) · [Issues 反馈](https://github.com/imasheep4869/halo-theme-folio/issues)
+[源码仓库](https://github.com/imasheep4869/halo-theme-clear) · [Issues 反馈](https://github.com/imasheep4869/halo-theme-clear/issues)
 
 </div>
 
@@ -29,14 +29,14 @@
 | 项目 | 值 |
 | --- | --- |
 | 显示名称 | 清简 Clear |
-| 主题标识 | `theme-folio` |
+| 主题标识 | `theme-clear` |
 | 当前版本 | `1.0.2` |
 | 适配 Halo | `>= 2.26.0` |
 | 技术栈 | Thymeleaf 模板 + 原生 CSS / JS |
-| 仓库 | [github.com/imasheep4869/halo-theme-folio](https://github.com/imasheep4869/halo-theme-folio) |
+| 仓库 | [github.com/imasheep4869/halo-theme-clear](https://github.com/imasheep4869/halo-theme-clear) |
 | 许可 | MIT |
 
-> 主题标识 `theme-folio` 是 Halo 识别主题身份的内部 ID，对应目录名、配置映射名与脚本前缀，发布后不建议更改；对外展示统一使用显示名「清简 Clear」。
+> 主题标识 `theme-clear` 是 Halo 识别主题身份的内部 ID，对应目录名、配置映射名与脚本前缀，发布后不建议更改；对外展示统一使用显示名「清简 Clear」。
 
 ## 特性
 
@@ -75,7 +75,7 @@
 ## 目录结构
 
 ```
-theme-folio/
+theme-clear/
 ├── theme.yaml                 # 主题元数据与自定义模板声明
 ├── settings.yaml              # 主题设置表单定义
 ├── screenshot.png             # 主题预览图（首页三栏）
@@ -135,8 +135,8 @@ theme-folio/
 1. 打包为 ZIP（注意：ZIP 内应直接包含 `theme.yaml`，不要多套一层目录）。**务必排除开发环境的运行包、测试数据库、前端依赖和含令牌的私有配置**：
 
    ```bash
-   cd theme-folio
-   zip -r ../theme-folio.zip . \
+   cd theme-clear
+   zip -r ../theme-clear.zip . \
      -x "dev/.cache/*" -x "dev/workdir/*" -x "dev/workdir/**/*" \
      -x "sync/node_modules/*" -x "sync/node_modules/**/*" \
      -x "sync/.halo-config.json" -x "sync/.halo-token" \
@@ -152,7 +152,7 @@ theme-folio/
 
 ### 方式二：源码部署
 
-将 `theme-folio` 目录整个放入 Halo 工作目录的 `themes/` 下，重启或在后台重载主题配置。
+将 `theme-clear` 目录整个放入 Halo 工作目录的 `themes/` 下，重启或在后台重载主题配置。
 
 > 要求：Halo **2.26.0 及以上**版本（见 `theme.yaml` 的 `spec.requires`）。`templates/layout.html` 使用 2.26.0 起的页面布局契约，低于该版本无法安装本主题。
 
@@ -228,4 +228,4 @@ theme-folio/
 
 ## 反馈与许可
 
-使用中遇到问题欢迎在 [Issues](https://github.com/imasheep4869/halo-theme-folio/issues) 反馈，附上 Halo 版本、浏览器与视口宽度、控制台报错会更便于定位；欢迎 PR 与主题截图分享。本主题基于 [MIT](LICENSE) 许可发布。
+使用中遇到问题欢迎在 [Issues](https://github.com/imasheep4869/halo-theme-clear/issues) 反馈，附上 Halo 版本、浏览器与视口宽度、控制台报错会更便于定位；欢迎 PR 与主题截图分享。本主题基于 [MIT](LICENSE) 许可发布。

@@ -7,7 +7,7 @@ BASE="http://localhost:8090"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CFG="$ROOT/sync/.halo-config.json"
 USERNAME="admin"
-PASSWORD='Folio@dev2026'
+PASSWORD='Clear@dev2026'
 
 echo "==> 检查本地 Halo（${BASE}）"
 if ! curl -s -o /dev/null "${BASE}/actuator/health"; then
@@ -87,16 +87,16 @@ old_names = []
 if st == 200 and listing:
     items = listing if isinstance(listing, list) else listing.get("items", [])
     old_names = [t.get("metadata", {}).get("name", "") for t in items
-                 if t.get("metadata", {}).get("name", "").startswith("folio-")]
+                 if t.get("metadata", {}).get("name", "").startswith("clear-")]
 
 # 4) 用唯一名字新建令牌：关键是 spec.roles（不是 scopes），super-role 才有完整 API 权限。
 #    删除是异步的，若复用刚删掉的名字会返回 400，所以每次用随机名。
 import secrets
-new_name = "folio-sync-" + secrets.token_hex(4)
+new_name = "clear-sync-" + secrets.token_hex(4)
 body = {
     "apiVersion": "security.halo.run/v1alpha1", "kind": "PersonalAccessToken",
     "metadata": {"name": new_name},
-    "spec": {"name": new_name, "description": "Folio 本地笔记同步",
+    "spec": {"name": new_name, "description": "清简 Clear 本地笔记同步",
              "roles": ["super-role"], "scopes": [],
              "expiresAt": "2030-01-01T00:00:00Z"},
 }

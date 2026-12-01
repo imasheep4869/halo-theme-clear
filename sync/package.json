@@ -1,5 +1,5 @@
 {
-  "name": "folio-sync",
+  "name": "clear-sync",
   "version": "1.0.0",
   "private": true,
   "description": "批量把本地 Markdown 笔记同步到 Halo 站点",

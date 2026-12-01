@@ -1,11 +1,11 @@
 /**
- * FolioTagCloud —— 3D 球形标签云
+ * ClearTagCloud —— 3D 球形标签云
  * 基于 cong-min/TagCloud（MIT License, https://github.com/cong-min/TagCloud）
  * 源码内联到主题本地，零依赖、不引外部 CDN；改写为 ES5 构造函数以兼容内置 WebView，
- * 挂载为 window.FolioTagCloud。
+ * 挂载为 window.ClearTagCloud。
  *
  * 用法：
- *   FolioTagCloud(container, htmlItems, {
+ *   ClearTagCloud(container, htmlItems, {
  *     radius: 86, maxSpeed: 'normal', initSpeed: 'normal',
  *     useHTML: true, containerClass: '...', itemClass: '...'
  *   });
@@ -216,7 +216,7 @@
     if (self.$container && self.$el) self.$container.removeChild(self.$el);
   };
 
-  window.FolioTagCloud = function (els, texts, options) {
+  window.ClearTagCloud = function (els, texts, options) {
     if (typeof els === 'string') els = document.querySelectorAll(els);
     if (!els.forEach) els = [els];
     var instances = [];

@@ -135,7 +135,7 @@
 
     <!-- 搜索索引：服务端内联全部已发布文章，前端提取标题/链接/摘要建立本地索引 -->
     <script th:inline="javascript" th:if="${theme.config?.general?.enable_search ?: true}">
-      window.__folioPosts = /*[[${postFinder.listAll()}]]*/ [];
+      window.__clearPosts = /*[[${postFinder.listAll()}]]*/ [];
     </script>
   </header>
 </body>

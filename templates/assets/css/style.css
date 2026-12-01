@@ -1678,7 +1678,7 @@ a.ann-widget-body:hover { background: var(--accent-soft); color: var(--text-stro
 .pa-btn.pa-done .pa-icon-check { display: inline-flex; }
 
 /* 轻量 Toast 提示 */
-.folio-toast {
+.clear-toast {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%) translateY(8px);
   z-index: 120; padding: 9px 16px; border-radius: 999px;
   background: var(--text-strong); color: #fff;
@@ -1686,7 +1686,7 @@ a.ann-widget-body:hover { background: var(--accent-soft); color: var(--text-stro
   opacity: 0; pointer-events: none; white-space: nowrap; max-width: 80vw;
   transition: opacity var(--transition), transform var(--transition);
 }
-.folio-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.clear-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .right-widgets .tag-cloud { gap: 8px; }
 .toc-list { display: flex; flex-direction: column; gap: 2px; }
 .toc-list a {

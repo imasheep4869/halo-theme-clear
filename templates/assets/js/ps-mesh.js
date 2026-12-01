@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Folio 主题内置 · Paper Shaders (Apache-2.0) 离线精简版
+   清简 Clear 主题内置 · Paper Shaders (Apache-2.0) 离线精简版
    来源: https://github.com/paper-design/shaders  (@paper-design/shaders@0.0.82)
    内联 ShaderMount + Mesh / StaticMesh / SimplexNoise / DotGrid / Waves，自包含无外部依赖。
-   挂载于 window.FolioShaders，供 main.js 调用。
+   挂载于 window.ClearShaders，供 main.js 调用。
    ========================================================================== */
 (function (global) {
   "use strict";
@@ -1522,7 +1522,7 @@ void main() {
     mount.setUniforms(preset.uniforms(colors));
   }
 
-  global.FolioShaders = {
+  global.ClearShaders = {
     mountBackground: mountBackground,
     setTheme: setTheme,
     ShaderMount: ShaderMount,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Folio 主题：Markdown 笔记导入一键入口
+# 清简 Clear 主题：Markdown 笔记导入一键入口
 #
 # 用法：
 #   ./import-notes.sh                     交互选择笔记目录
@@ -33,7 +33,7 @@ for arg in "$@"; do
   esac
 done
 
-bold "Folio · Markdown 笔记导入"
+bold "清简 Clear · Markdown 笔记导入"
 info "项目目录：${ROOT}"
 echo
 

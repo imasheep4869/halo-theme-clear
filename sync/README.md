@@ -46,7 +46,7 @@ Halo 文章 → 前台立即可见
 等价的终端用法：
 
 ```bash
-cd theme-folio/dev
+cd theme-clear/dev
 ./run.sh              # 若本地站未运行
 ./setup-sync.sh       # 仅需一次：创建个人令牌并写 sync/.halo-config.json
 
@@ -77,7 +77,7 @@ node sync-api.js ~/Obsidian/我的知识库 --force
 要求 Node.js ≥ 22。
 
 ```bash
-cd theme-folio/sync
+cd theme-clear/sync
 npm install
 ```
 
@@ -188,7 +188,7 @@ Typora 设置 → 图像 → 上传服务选「自定义命令」，填 `/绝对
 ## 六、方式 B：官方 CLI 通道（可选）
 
 ```bash
-cd theme-folio/sync
+cd theme-clear/sync
 npm install                       # 本地安装 @halo-dev/cli
 ./node_modules/.bin/halo auth login \
   --profile default --url https://你的站点 --auth-type bearer --token pat_你的令牌

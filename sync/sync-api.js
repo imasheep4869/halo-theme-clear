@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 /**
- * folio-sync-api —— 直接调用 Halo Console API 同步本地 Markdown 笔记。
+ * clear-sync-api —— 直接调用 Halo Console API 同步本地 Markdown 笔记。
  *
  * 与 sync.js（包装官方 CLI）的区别：不依赖系统钥匙串，适合本地开发 / 自动化 / CI。
  * 认证用个人访问令牌（PAT），配置见 .halo-config.json 或环境变量 HALO_URL / HALO_TOKEN。

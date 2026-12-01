@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Folio 主题本地开发环境一键准备
+# 清简 Clear 主题本地开发环境一键准备
 # 作用：下载 Halo、创建独立工作目录、关闭模板缓存、把主题源码挂进 Halo
 set -euo pipefail
 
@@ -34,7 +34,7 @@ if [ -f "$CONFIG" ]; then
   echo "  配置文件已存在，保留原样: $CONFIG"
 else
   cat > "$CONFIG" <<'YAML'
-# Folio 主题开发配置（由 dev/setup.sh 生成）
+# 清简 Clear 主题开发配置（由 dev/setup.sh 生成）
 server:
   port: 8090
 
@@ -54,7 +54,7 @@ fi
 
 echo
 echo "==> 挂载主题到 Halo"
-LINK="$WORKDIR/themes/theme-folio"
+LINK="$WORKDIR/themes/theme-clear"
 if [ -L "$LINK" ]; then
   echo "  软链接已存在，更新指向..."
   ln -sfn "$THEME_DIR" "$LINK"
@@ -71,5 +71,5 @@ echo "========== 准备完成 =========="
 echo "启动开发服务器:  cd dev && ./run.sh"
 echo "访问首页:        http://localhost:8090"
 echo "访问 Console:    http://localhost:8090/console"
-echo "首次需完成安装向导，并在「主题」中安装启用 theme-folio"
+echo "首次需完成安装向导，并在「主题」中安装启用 theme-clear"
 echo "详细指南:        dev/README.md"

@@ -47,7 +47,7 @@
 
   <!-- 日历索引：全量文章，前端按发布日期聚合到月历 -->
   <script th:inline="javascript">
-    window.__folioCalendar = /*[[${postFinder.listAll()}]]*/ [];
+    window.__clearCalendar = /*[[${postFinder.listAll()}]]*/ [];
   </script>
   <!-- 分类 -> 文章映射（隐藏节点，避免 JS 内联解析） -->
   <th:block th:each="cat : ${categoryFinder.listAll()}"

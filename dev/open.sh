@@ -11,7 +11,7 @@
 set -euo pipefail
 
 BASE="http://localhost:8090"
-THEME="theme-folio"
+THEME="theme-clear"
 
 if ! python3 -c "import urllib.request; urllib.request.urlopen('${BASE}/actuator/health', timeout=3)" 2>/dev/null; then
   echo "✗ Halo 未运行，请先执行 ./run.sh"
@@ -37,7 +37,7 @@ case "$ARG" in
     echo "  layout       布局"
     echo "  footer       页脚"
     echo "  seo          SEO"
-    echo "首次进入 Console 需登录：admin / Folio@dev2026"
+    echo "首次进入 Console 需登录：admin / Clear@dev2026"
     exit 0 ;;
   *)
     echo "✗ 未知参数: ${ARG}（用 ./open.sh help 查看可用参数）"

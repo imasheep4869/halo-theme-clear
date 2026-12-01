@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 端到端渲染测试：逐个访问前台页面，验证 Folio 模板真实渲染、无模板异常。
+# 端到端渲染测试：逐个访问前台页面，验证清简 Clear 模板真实渲染、无模板异常。
 # 用法：./verify.sh   （需先 ./run.sh 启动 Halo）
 # 特点：纯本地、只读、无需登录；路由从公开页面自动发现，站点有没有数据都能跑。
 set -euo pipefail
@@ -26,12 +26,12 @@ base, log, root = sys.argv[1], sys.argv[2], sys.argv[3]
 ERROR_PAT = re.compile(
     r"TemplateInputException|TemplateProcessingException|SpelEvaluationException"
     r"|EL\d{4}E|Whitelabel|500 Server Error|Internal Server Error", re.I)
-FOLIO_MARKS = ('class="sidebar"', "main-content", "theme-folio", "Folio")
+CLEAR_MARKS = ('class="sidebar"', "main-content", "theme-clear", "清简 Clear")
 
 
 def get(path, timeout=12):
     req = urllib.request.Request(base + path,
-                                 headers={"User-Agent": "Mozilla/5.0 (folio-verify)"})
+                                 headers={"User-Agent": "Mozilla/5.0 (clear-verify)"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read().decode("utf-8", "replace")
@@ -58,9 +58,9 @@ tag_paths = links_from("/tags", r'href="(/tags/[A-Za-z0-9_\-%]+)"')
 post_paths = links_from("/archives", r'href="(/archives/[A-Za-z0-9_\-%]+)"')
 
 paths = [(p, 200) for p in fixed + cat_paths + tag_paths + post_paths]
-paths.append(("/__folio_verify_404__", 404))   # 期望 404，验证错误页不崩
+paths.append(("/__clear_verify_404__", 404))   # 期望 404，验证错误页不崩
 
-print("=== Folio 本地端到端渲染测试 ===")
+print("=== 清简 Clear 本地端到端渲染测试 ===")
 print(f"站点: {base}")
 print(f"发现: 分类 {len(cat_paths)} 个 / 标签 {len(tag_paths)} 个 / 文章 {len(post_paths)} 篇")
 
@@ -88,14 +88,14 @@ print("-" * 84)
 for path, expect in paths:
     code, body = get(path)
     is_404_case = expect == 404
-    folio = any(m in body for m in FOLIO_MARKS)
+    clear = any(m in body for m in CLEAR_MARKS)
     err = bool(ERROR_PAT.search(body))
 
     reasons = []
     if code != expect:
         reasons.append(f"期望 {expect}")
-    if not is_404_case and not folio:
-        reasons.append("未识别到 Folio 模板特征")
+    if not is_404_case and not clear:
+        reasons.append("未识别到清简 Clear 模板特征")
     if err and not is_404_case:
         reasons.append("页面含模板错误痕迹")
     # 文章页额外检查正文确实被渲染出来

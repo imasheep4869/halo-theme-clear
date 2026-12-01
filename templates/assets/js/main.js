@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_THEME = "folio-theme";
+  var STORAGE_THEME = "clear-theme";
 
   /* ---------- 1. 主题切换 ---------- */
   function getConfiguredTheme() {
@@ -336,7 +336,7 @@
       var plural = upBtn.dataset.plural || "posts";
       var barBtn = document.getElementById("pa-upvote");
       var badge = barBtn ? barBtn.querySelector(".pa-badge") : null;
-      var LS_KEY = "folioUpvoted";
+      var LS_KEY = "clearUpvoted";
       var readVoted = function () {
         try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { return []; }
       };
@@ -423,11 +423,11 @@
 
   /* 轻量 Toast 提示（全局单例） */
   function showToast(message) {
-    var toast = document.getElementById("folio-toast");
+    var toast = document.getElementById("clear-toast");
     if (!toast) {
       toast = document.createElement("div");
-      toast.id = "folio-toast";
-      toast.className = "folio-toast";
+      toast.id = "clear-toast";
+      toast.className = "clear-toast";
       document.body.appendChild(toast);
     }
     toast.textContent = message;
@@ -458,10 +458,10 @@
 
   /* ---------- 7.5 标签云 3D 球（窄屏 / 标签极少时降级为药丸平铺） ---------- */
   function initTagCloud() {
-    var box = document.getElementById("folio-tag-cloud");
+    var box = document.getElementById("clear-tag-cloud");
     if (!box) return;
     // 引擎脚本若因时序尚未就绪，页面 load 后补试一次，避免静默退回平铺
-    if (!window.FolioTagCloud) {
+    if (!window.ClearTagCloud) {
       if (!initTagCloud._retrying) {
         initTagCloud._retrying = true;
         window.addEventListener("load", function () { initTagCloud(); });
@@ -483,7 +483,7 @@
     });
     box.classList.add("is-3d");
     box.innerHTML = "";
-    window.FolioTagCloud(box, html, {
+    window.ClearTagCloud(box, html, {
       radius: 104,
       maxSpeed: "normal",
       initSpeed: "normal",
@@ -495,8 +495,8 @@
 
   /* ---------- 8. 侧栏时钟（本地实时，1s 刷新文本，无动画循环） ---------- */
   function initClock() {
-    var dateEl = document.getElementById("folio-clock-date");
-    var timeEl = document.getElementById("folio-clock-time");
+    var dateEl = document.getElementById("clear-clock-date");
+    var timeEl = document.getElementById("clear-clock-time");
     if (!dateEl || !timeEl) return;
     var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
@@ -529,7 +529,7 @@
 
   /* ---------- 7. 全站搜索 ---------- */
   function buildSearchIndex() {
-    var posts = window.__folioPosts || [];
+    var posts = window.__clearPosts || [];
     return posts.map(function (p) {
       return {
         title: (p.spec && p.spec.title) || "",
@@ -732,7 +732,7 @@
       document.body.style.overflow = "";
       stopPoll();
     }
-    /* 同源注入定制样式：精简冗余块消除纵向滚动，并把官方登录页配色对齐 Folio 主题令牌 */
+    /* 同源注入定制样式：精简冗余块消除纵向滚动，并把官方登录页配色对齐清简 Clear 主题令牌 */
     function applyFrameTheme(frameEl) {
       var doc;
       try { doc = frameEl.contentDocument; } catch (e) { return; }
@@ -746,10 +746,10 @@
       var border = val("--border") || "#e4ebe6";
       var radius = val("--radius-sm") || "8px";
 
-      var old = doc.getElementById("folio-login-tweak");
+      var old = doc.getElementById("clear-login-tweak");
       if (old) old.remove();
       var style = doc.createElement("style");
-      style.id = "folio-login-tweak";
+      style.id = "clear-login-tweak";
       style.textContent =
         ".gateway-page{height:100%;overflow:hidden!important;background:transparent!important;}" +
         ".gateway-wrapper{max-width:100%!important;margin:0!important;padding:4px 2px!important;font-size:14px;" +
@@ -994,7 +994,7 @@
     }
 
     var byDate = {};
-    (window.__folioCalendar || []).forEach(function (p) {
+    (window.__clearCalendar || []).forEach(function (p) {
       var t = p.spec && p.spec.publishTime;
       var url = p.status && p.status.permalink;
       var text = p.spec && p.spec.title;
@@ -1350,7 +1350,7 @@
 
   /* ---------- 全局 shader 背景层（Paper Shaders 离线版，类型由后台背景纹理选择） ---------- */
   function initShaderBackground() {
-    var NS = window.FolioShaders;
+    var NS = window.ClearShaders;
     var rawType = document.documentElement.dataset.bgShader || "";
     if (rawType === "null" || rawType === "undefined") rawType = "";
     if (!NS || !NS.mountBackground || !rawType) return;
@@ -1392,7 +1392,7 @@
   /* ---------- 启动 ---------- */
   // 单个部件初始化抛错不影响后续部件（尤其不能让前置异常中断标签云初始化）
   function safeRun(fn) {
-    try { fn(); } catch (err) { if (window.console) console.error("[folio] 初始化失败:", err); }
+    try { fn(); } catch (err) { if (window.console) console.error("[clear] 初始化失败:", err); }
   }
   /* 监听明暗主题切换，同步 Shiki 代码区配色 */
   function initThemeSchemeObserver() {

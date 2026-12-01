@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * folio-sync：批量把本地 Markdown 笔记同步到 Halo 站点。
+ * clear-sync：批量把本地 Markdown 笔记同步到 Halo 站点。
  * 原理：调用官方 Halo CLI 的 `halo post import-markdown`（内部走 Halo Console API）。
  *
  * 用法：

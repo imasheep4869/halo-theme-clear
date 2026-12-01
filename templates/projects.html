@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   项目展示页（后台页面绑定本模板，permalink 建议 /projects）
-  后端不调用 Finder，避免单页面上下文渲染中断；列表数据复用 header 内联的 window.__folioPosts，
+  后端不调用 Finder，避免单页面上下文渲染中断；列表数据复用 header 内联的 window.__clearPosts，
   由前端按「作品案例」分类（category-nwifzlyk）过滤渲染。更换分类只需改下面脚本里的 CATEGORY_NAME。
 -->
 <html xmlns:th="http://www.thymeleaf.org" lang="zh-CN"
@@ -41,7 +41,7 @@
       var countEl = document.getElementById('project-count');
       if (!grid) return;
 
-      var posts = (window.__folioPosts || []).filter(function (p) {
+      var posts = (window.__clearPosts || []).filter(function (p) {
         return (p.spec && p.spec.categories || []).indexOf(CATEGORY_NAME) >= 0;
       });
 
