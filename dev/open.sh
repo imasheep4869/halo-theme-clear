@@ -11,7 +11,7 @@
 set -euo pipefail
 
 BASE="http://localhost:8090"
-THEME="theme-clear"
+THEME="theme-qingjian"
 
 if ! python3 -c "import urllib.request; urllib.request.urlopen('${BASE}/actuator/health', timeout=3)" 2>/dev/null; then
   echo "✗ Halo 未运行，请先执行 ./run.sh"

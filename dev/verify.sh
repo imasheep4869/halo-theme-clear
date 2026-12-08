@@ -26,7 +26,7 @@ base, log, root = sys.argv[1], sys.argv[2], sys.argv[3]
 ERROR_PAT = re.compile(
     r"TemplateInputException|TemplateProcessingException|SpelEvaluationException"
     r"|EL\d{4}E|Whitelabel|500 Server Error|Internal Server Error", re.I)
-CLEAR_MARKS = ('class="sidebar"', "main-content", "theme-clear", "清简 Clear")
+CLEAR_MARKS = ('class="sidebar"', "main-content", "theme-qingjian", "清简 Clear")
 
 
 def get(path, timeout=12):

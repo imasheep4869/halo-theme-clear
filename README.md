@@ -136,7 +136,7 @@ theme-clear/
 
    ```bash
    cd theme-clear
-   zip -r ../theme-clear.zip . \
+   zip -r ../theme-qingjian.zip . \
      -x "dev/.cache/*" -x "dev/workdir/*" -x "dev/workdir/**/*" \
      -x "sync/node_modules/*" -x "sync/node_modules/**/*" \
      -x "sync/.halo-config.json" -x "sync/.halo-token" \

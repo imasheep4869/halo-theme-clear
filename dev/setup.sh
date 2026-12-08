@@ -54,7 +54,7 @@ fi
 
 echo
 echo "==> 挂载主题到 Halo"
-LINK="$WORKDIR/themes/theme-clear"
+LINK="$WORKDIR/themes/theme-qingjian"
 if [ -L "$LINK" ]; then
   echo "  软链接已存在，更新指向..."
   ln -sfn "$THEME_DIR" "$LINK"
@@ -71,5 +71,5 @@ echo "========== 准备完成 =========="
 echo "启动开发服务器:  cd dev && ./run.sh"
 echo "访问首页:        http://localhost:8090"
 echo "访问 Console:    http://localhost:8090/console"
-echo "首次需完成安装向导，并在「主题」中安装启用 theme-clear"
+echo "首次需完成安装向导，并在「主题」中安装启用 theme-qingjian"
 echo "详细指南:        dev/README.md"
