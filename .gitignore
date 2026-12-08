@@ -13,3 +13,6 @@ sync/.halo-config.json
 sync/.halo-token
 **/.halo-config.json
 **/.halo-token
+
+# 线上主题配置本地备份（含站点个性化信息，不提交公开仓库）
+backup/
