@@ -716,7 +716,8 @@
     var pollTimer = null;
 
     function buildSrc() {
-      return "/console/login?redirect_uri=" + encodeURIComponent(window.location.href);
+      // 直接进后台入口：未登录由服务端 302 到原生登录页；redirect_uri 指向控制台，登录成功后回后台而非前台当前页
+      return "/console?redirect_uri=" + encodeURIComponent("/console");
     }
     function open() {
       modal.hidden = false;
@@ -768,16 +769,27 @@
         ".halo-form input[type='checkbox']:checked{background-color:" + accent + "!important;border-color:transparent!important;}";
       doc.head.appendChild(style);
     }
-    /* 同源读取 iframe 地址：登录成功后会离开 /console/login 进入控制台，据此刷新父页更新登录态 */
+    /* 登录成功后：先看 iframe 是否已进入后台控制台；再用父页同源请求兜底探测认证态，确认后顶层跳转 /console */
+    function enterConsole() {
+      stopPoll();
+      window.location.href = "/console";
+    }
     function checkLoggedIn() {
       if (!frame) return;
+      // 信号一：iframe 内导航已进入后台控制台（原生登录页为 /login，不含 /console）
       try {
         var href = frame.contentWindow.location.href || "";
-        if (href && href.indexOf("/console") !== -1 && href.indexOf("/console/login") === -1) {
-          stopPoll();
-          window.location.reload();
+        if (/\/console(\/|$)/.test(href.split("#")[0].split("?")[0])) {
+          enterConsole();
+          return;
         }
-      } catch (e) { /* 跨域或不可读时忽略 */ }
+      } catch (e) { /* 跨框架导航瞬间不可读时忽略，走兜底探测 */ }
+      // 信号二：父页同源请求后台入口；未登录 302 不跟随（status 0），已登录返回 200
+      fetch("/console", { redirect: "manual", credentials: "include", cache: "no-store" })
+        .then(function (res) {
+          if (res.status === 200) enterConsole();
+        })
+        .catch(function () {});
     }
     function startPoll() {
       stopPoll();

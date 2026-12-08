@@ -6,7 +6,7 @@
 
 一个简洁、现代的 [Halo 2.26+](https://www.halo.run) 文档 / 知识库主题，适合搭建产品文档、技术知识库或帮助中心。
 
-[![version](https://img.shields.io/badge/version-1.0.2-green)](./theme.yaml)
+[![version](https://img.shields.io/badge/version-1.0.3-green)](./theme.yaml)
 [![requires](https://img.shields.io/badge/Halo-%3E%3D%202.26.0-blue)](./theme.yaml)
 [![license](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
 
@@ -30,7 +30,7 @@
 | --- | --- |
 | 显示名称 | 清简 Clear |
 | 主题标识 | `theme-qingjian` |
-| 当前版本 | `1.0.2` |
+| 当前版本 | `1.0.3` |
 | 适配 Halo | `>= 2.26.0` |
 | 技术栈 | Thymeleaf 模板 + 原生 CSS / JS |
 | 仓库 | [github.com/imasheep4869/halo-theme-clear](https://github.com/imasheep4869/halo-theme-clear) |
@@ -222,6 +222,7 @@ theme-clear/
 
 | 版本 | 主要内容 |
 | --- | --- |
+| `1.0.3` | 修复页内登录弹层：登录成功后父页正确进入后台控制台，不再停留在前台；补全同源认证态探测与跳转判断 |
 | `1.0.2` | 首个开源发布版：文档 / 知识库主题，三栏响应式布局、分类树导航、全站本地搜索、明暗配色、可拖拽侧栏部件；适配官方链接插件、评论组件与瞬间插件 |
 
 - 适配 Halo：`>= 2.26.0`

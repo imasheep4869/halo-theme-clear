@@ -27,7 +27,7 @@ spec:
       - name: 项目展示
         description: 项目作品卡片墙与数量统计页
         file: projects.html
-  version: 1.0.2
+  version: 1.0.3
   requires: ">=2.26.0"
   license:
     - name: MIT
